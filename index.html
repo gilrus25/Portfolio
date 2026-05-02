@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 50px;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-color: #0F172A;
+        }
+        /* LADO IZQUIERDO - IMAGEN FIJA */
+        .lado-izquierdo {
+            width: 30%;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow: hidden;
+        }
+
+        .lado-izquierdo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(90%);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+.lado-izquierdo:hover img {
+    transform: scale(1.03);
+    filter: brightness(100%);
+}
+        /* LADO DERECHO - TEXTO */
+        .lado-derecho {
+            margin-left: 30%;
+            width: 70%;
+            padding: 100px 60px 60px 60px;
+            box-sizing: border-box;
+        }
+
+        .bloque {
+            background-color: #1F2937;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .bloque:hover {
+            background-color: #111827;
+        }
+
+        .titulo {
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subtitulo {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .subtitulo2 {
+            font-size: 20px;
+            color: #E5E7EB;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .texto ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .texto li {
+            margin-bottom: 8px;
+        }
+
+        .texto {
+            font-size: 18px;
+            color: #D1D5DB;
+            line-height: 1.7;
+            font-family: 'Open Sans', sans-serif;
+        }       
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: #111827;
+            padding: 12px 20px;
+            margin-top: 20px;
+            margin-right: 10px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #E5E7EB;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .boton-secundario {
+            background-color: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+
+        .boton-secundario:hover {
+            background-color: #FFFFFF;
+            color: #111827;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 70%;
+            background-color: rgba(15, 23, 42, 0.95);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 30px;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #93C5FD;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .proyecto {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+        }
+
+        .project-list {
+            color: #D1D5DB;
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .project-list li {
+            margin-bottom: 8px;
+        }
+
+        .boton-cv {
+            background-color: #2563EB;
+            color: white;
+        }
+
+.boton-cv:hover {
+    background-color: #1D4ED8;
+    color: white;
+}
+@media (max-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .lado-izquierdo {
+                position: relative;
+                width: 100%;
+                height: 400px;
+            }
+
+            .lado-derecho {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .titulo {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+    <!-- IMAGEN IZQUIERDA -->
+    <div class="lado-izquierdo">
+        <img src="foto.jpeg" alt="Foto de Gilberto">
+    </div>
+
+    <!-- TEXTO DERECHA -->
+    <div class="lado-derecho">
+
+        <div class="bloque" id="home">
+            <div class="titulo">Hi, I'm Gilberto</div>
+
+            <div class="subtitulo2">
+                Building My Career in Tech Through Frontend Development
+            </div>
+
+            <div class="texto">
+                I'm currently learning HTML, CSS, and JavaScript while building real projects to develop my frontend skills.
+    My goal is to transition into the tech industry and grow into a professional web developer.
+            </div>
+            <a href="#projects" class="boton">View My Projects</a>
+    <a href="#contact" class="boton boton-secundario">Contact Me</a>
+    <a href="cv.pdf" download class="boton boton-cv">Download CV</a>
+        </div>
+
+        <div class="bloque reveal" id="about">
+            <div class="subtitulo">About Me</div>
+
+            <div class="texto">
+                I have several years of experience working with people, customer service, and fast-paced environments.
+                This helped me develop strong communication skills and discipline.
+            </div>
+        </div>
+
+        <div class="bloque reveal" id="skills">
+            <div class="subtitulo">Skills</div>
+
+            <div class="texto">
+                    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript (Learning)</li>
+        <li>GitHub Basics</li>
+        <li>Problem Solving</li>
+    </ul>
+            </div>
+        </div>
+<div class="bloque reveal" id="projects">
+    <div class="subtitulo">Projects</div>
+
+    <div class="proyecto">
+        <div class="subtitulo2">Personal Portfolio Website</div>
+
+        <div class="texto">
+            My first personal project built with HTML and CSS.
+            It includes a fixed sidebar image layout, smooth navigation, responsive design, hover effects, and a professional visual style.
+        </div>
+
+        <ul class="project-list">
+            <li>Built with HTML & CSS</li>
+            <li>Responsive layout</li>
+            <li>Fixed sidebar image</li>
+            <li>Smooth navigation</li>
+            <li>Designed to showcase my transition into tech</li>
+        </ul>
+    </div>
+
+    <div class="proyecto">
+        <div class="subtitulo2">To-Do App</div>
+
+        <div class="texto">
+            Coming soon — a JavaScript project to practice adding, completing, and deleting tasks.
+        </div>
+    </div>
+
+    <div class="proyecto">
+        <div class="subtitulo2">JavaScript Project</div>
+
+        <div class="texto">
+            Coming soon — another interactive project to keep improving my frontend development skills.
+        </div>
+    </div>
+</div>
+
+    <div class="bloque reveal" id="contact">
+        <div class="subtitulo">Contact</div>
+
+        <div class="subtitulo2">Let's connect</div>
+
+        <div class="texto">
+            I'm always open to new opportunities, learning experiences, and conversations about tech, business, and personal growth.
+            <br><br>
+
+            Email: gilberggoncalves@gmail.com
+<br><br>
+
+LinkedIn:
+<a href="https://www.linkedin.com/in/gilberto-goncalves-474050346" target="_blank">
+    My LinkedIn Profile
+</a>
+<br><br>
+
+GitHub:
+<a href="https://github.com/gilrus25" target="_blank">
+    github.com/gilrus25
+</a>
+        </div>
+    </div>
+    </div>
+<script>
+function revealOnScroll() {
+    const reveals = document.querySelectorAll(".reveal");
+
+    reveals.forEach((element) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const visiblePoint = 100;
+
+        if (elementTop < windowHeight - visiblePoint) {
+            element.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+</script>
+</body>
+</html>
